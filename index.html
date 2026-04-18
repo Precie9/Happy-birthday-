@@ -1,0 +1,181 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Birthday My Love ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+body{
+margin:0;
+font-family:Inter, sans-serif;
+background:linear-gradient(135deg,#000,#1a0f12,#2a1a1f);
+color:#f5e9e2;
+overflow-x:hidden;
+scroll-behavior:smooth;
+}
+h1,h2{
+font-family:'Cormorant Garamond',serif;
+}
+section{
+padding:60px 20px;
+max-width:900px;
+margin:auto;
+}
+.center{text-align:center;}
+.btn{
+padding:12px 20px;
+background:#b76e79;
+border:none;
+color:white;
+border-radius:30px;
+cursor:pointer;
+}
+.hidden{display:none;}
+.hero{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+position:relative;
+}
+.hero img{
+width:160px;
+height:160px;
+border-radius:50%;
+object-fit:cover;
+border:3px solid #b76e79;
+margin-bottom:20px;
+}
+.card{
+background:rgba(255,255,255,0.05);
+padding:20px;
+border-radius:15px;
+backdrop-filter:blur(10px);
+margin:15px 0;
+}
+.hearts span{
+position:absolute;
+animation:float 6s infinite;
+color:#ff6b81;
+}
+@keyframes float{
+0%{transform:translateY(100vh) scale(0);opacity:0;}
+50%{opacity:1;}
+100%{transform:translateY(-10vh) scale(1.2);opacity:0;}
+}
+.flip-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:10px;
+}
+.flip{
+background:#2a1a1f;
+padding:15px;
+border-radius:12px;
+transition:transform 0.5s;
+cursor:pointer;
+}
+.flip:hover{transform:rotateY(180deg);}
+#countdown{
+font-size:24px;
+color:#ffcad4;
+}
+audio{width:100%;margin-top:10px;}
+</style>
+</head>
+<body><!-- PASSWORD PAGE --><div id="lock" class="hero">
+<h1>Enter Password ❤️</h1>
+<p>This gift is only for my love...</p>
+<input type="password" id="pass" placeholder="Enter secret..." />
+<br><br>
+<button class="btn" onclick="checkPass()">Unlock</button>
+</div><!-- MAIN SITE --><div id="site" class="hidden"><!-- LANDING --><section class="hero">
+<img src="your-photo.jpg" alt="him" />
+<h1>Happy Birthday, My Love ❤️</h1>
+<p>If you’re seeing this, it means I did something different…</p>
+<p>Today is your day, but somehow I feel like I got the gift—you.</p>
+<video autoplay muted loop width="100%" style="border-radius:12px;margin-top:20px;">
+<source src="love-intro.mp4" type="video/mp4">
+</video>
+</section><!-- STORY --><section class="card">
+<h2>💑 Our Story</h2>
+<p>Ejiro, I still think about how everything started… not perfect, but real. We’ve been through storms, yet here we are—still choosing each other.</p>
+</section><!-- WHAT I LOVE --><section class="card">
+<h2>💖 What I Love About You</h2>
+<ul>
+<li>Your laugh</li>
+<li>The way you listen</li>
+<li>Your hands</li>
+<li>Your strength & softness</li>
+<li>The way you say my name</li>
+<li>Your loyalty</li>
+<li>Your dreams</li>
+<li>You make me feel safe</li>
+<li>The small things (forehead kisses…)</li>
+</ul>
+<p>You made love easy and sweet.</p>
+</section><!-- LOVE LETTER --><section class="card">
+<h2>💌 Love Letter</h2>
+<p>My Love, loving you has not been perfect… but it has been real. And I choose real over perfect any day.</p>
+<p>You are my Oasis, my peace, my comfort, my home in human form.</p>
+<p>I still choose you… always.</p>
+<p><b>You made love easy and sweet.</b></p>
+</section><!-- PLAYLIST --><section class="card">
+<h2>🎵 Our Playlist</h2>
+<audio controls src="song1.mp3"></audio>
+<audio controls src="song2.mp3"></audio>
+<audio controls src="song3.mp3"></audio>
+<audio controls src="song4.mp3"></audio>
+<audio controls src="song5.mp3"></audio>
+</section><!-- MEMORIES --><section class="card">
+<h2>📸 Our Memories</h2>
+<p>Add your pictures, screenshots, videos & voice notes here.</p>
+<input type="file" multiple />
+</section><!-- COUNTDOWN --><section class="card center">
+<h2>💍 Next Time We Meet</h2>
+<div id="countdown"></div>
+</section><!-- REASONS FLIP --><section>
+<h2 class="center">💓 Reasons I Love You</h2>
+<div class="flip-container">
+<div class="flip">You feel like home</div>
+<div class="flip">You love deeply</div>
+<div class="flip">You are strong</div>
+<div class="flip">You try for us</div>
+<div class="flip">You are my peace</div>
+<div class="flip">You are my man</div>
+</div>
+</section><!-- FINAL --><section class="center">
+<h2>You are my Oasis ❤️</h2>
+<p>Happy Birthday Baby Boo</p>
+<button class="btn" onclick="alert('I miss you too… more than I say ❤️')">Click if you miss me</button>
+</section></div><!-- FLOATING HEARTS --><div class="hearts" id="hearts"></div><script>
+function checkPass(){
+let p=document.getElementById('pass').value;
+if(p==='love123'){
+document.getElementById('lock').style.display='none';
+document.getElementById('site').style.display='block';
+}
+else{alert('Try again my love ❤️');}
+}
+
+// hearts
+setInterval(()=>{
+let h=document.createElement('span');
+h.innerHTML='❤';
+h.style.left=Math.random()*100+'vw';
+document.getElementById('hearts').appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},500);
+
+// countdown
+let target=new Date("2026-04-27").getTime();
+setInterval(()=>{
+let now=new Date().getTime();
+let d=target-now;
+let days=Math.floor(d/(1000*60*60*24));
+document.getElementById('countdown').innerHTML=days+" days to our next moment ❤️";
+},1000);
+</script></body>
+</html>
